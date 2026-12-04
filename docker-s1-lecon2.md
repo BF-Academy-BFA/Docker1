@@ -21,7 +21,7 @@
 
 ### Le nom d'un conteneur
 
-Sans option, Docker invente un nom (par exemple `vigorous_hypatia`). Avec `--name`, tu choisis. Un nom doit être **unique**.
+Sans option, Docker invente un nom (par exemple `vigorous_hypatia`). Avec `--name`, tu choisis. Un nom doit être **unique** et compter **au moins 2 caractères** (`--name a` est refusé par le daemon : `invalid container name (a): name must be at least 2 characters`).
 
 ### La couche inscriptible
 
@@ -65,7 +65,7 @@ Quand on lance des commandes ponctuelles (un test, une commande de gestion Djang
 1. Exécute la démonstration et colle les sorties. Explique la différence dans `docker container ls -a` après chaque `run`. Pourquoi `test1` est-il en `Exited`, et que signifie le nombre entre parenthèses ? Cherche-le dans la documentation officielle.
 2. Avec `docker run --help`, trouve l'option qui définit une variable d'environnement et celle qui publie un port. Donne leurs noms et reformule en une phrase ce que dit l'aide pour chacune.
 3. Lis `docker info` : combien de conteneurs (en cours, arrêtés) et d'images vois-tu ? Compare avec `docker container ls -a` et `docker image ls`, et explique tout écart éventuel.
-4. **Prédis** d'abord le résultat, puis exécute `docker run --name a ubuntu touch /tmp/x` suivi de `docker run --name b ubuntu ls /tmp`. Explique ce que tu observes avec les mots *couche inscriptible*.
+4. **Prédis** d'abord le résultat, puis exécute `docker run --name cont-a ubuntu touch /tmp/x` suivi de `docker run --name cont-b ubuntu ls /tmp`. Explique ce que tu observes avec les mots *couche inscriptible*.
 
 ## 7. Évaluation
 
