@@ -1,0 +1,127 @@
+Partie A
+A1
+Une image est une boîte à outil qui permet de creer un conteneur
+Un conteneur est une structure qui estconertuite à partir dune image
+
+A2
+
+
+A3
+1. a) daemon
+b) registre
+c) client
+
+2.
+le client affiche ce qui estlocal, le serveur ce qui est distant ce qui 
+veut dire que le serveur est construite à partir de linux
+
+Partie B
+B1
+codexphoenix@DESKTOP-SKTDORL:~$ docker run --name test-s1 alpine echo "hello"
+hello
+codexphoenix@DESKTOP-SKTDORL:~$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+codexphoenix@DESKTOP-SKTDORL:~$ docker ps -a
+CONTAINER ID   IMAGE                             COMMAND                  CREATED          STATUS                      PORTS                  NAMES
+b721e0d96a44   alpine                            "echo hello"             31 seconds ago   Exited (0) 24 seconds ago                          test-s1
+dc82016583bb   ubuntu                            "ls /tmp"                2 weeks ago      Exited (0) 2 weeks ago                             cont-b
+055e30de03e8   ubuntu                            "touch /tmp/x"           2 weeks ago      Exited (0) 2 weeks ago                             cont-a
+6013376ebfbb   ubuntu                            "echo Bonjour"           2 weeks ago      Exited (0) 5 hours ago                             test1
+fe2bf36c6dff   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             infallible_euclid
+e1134728a305   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             determined_galileo
+86b8cc66dbaf   ubuntu                            "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             stupefied_sanderson
+0429674f466f   ubuntu:22.04                      "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             busy_poitras
+4b55bbae2d1e   ubuntu                            "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             wonderful_euclid
+166ed720ebe9   ubuntu                            "sleep 120"              3 weeks ago      Exited (0) 3 weeks ago                             vigorous_hypatia
+d7f51caa1858   ubuntu                            "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             vigorous_pasteur
+110fe77e2b56   ubuntu                            "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             busy_newton
+c4bf6eff809e   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             elated_nightingale
+e70fe86462ed   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             competent_booth
+91d2d87b3acd   ubuntu                            "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             pedantic_grothendieck
+d29de46dbf7b   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             affectionate_booth
+0aeceeabe0c4   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             interesting_allen
+b1119be5b307   docker/welcome-to-docker:latest   "/docker-entrypoint.…"   4 weeks ago      Exited (255) 4 weeks ago    0.0.0.0:8088->80/tcp   welcome-to-docker
+codexphoenix@DESKTOP-SKTDORL:~$
+existé y a 24 secondes
+
+B2
+codexphoenix@DESKTOP-SKTDORL:~$ docker run --name s1-a alpine touch /tmp/note.txt
+codexphoenix@DESKTOP-SKTDORL:~$ docker run --name s1-b alpine ls /tmp/note.txt
+ls: /tmp/note.txt: No such file or directory
+codexphoenix@DESKTOP-SKTDORL:~$ docker run --name s1-b alpine ls /tmp
+docker: Error response from daemon: Conflict. The container name "/s1-b" is already in use by container "fb44132274c7097fd85511dbf5e856bf6f7b49d237a4057c22994e800c07e782". You have to remove (or rename) that container to be able to reuse that name.
+
+Run 'docker run --help' for more information
+codexphoenix@DESKTOP-SKTDORL:~$ docker run --name s1-c alpine ls /tmp
+codexphoenix@DESKTOP-SKTDORL:~$
+
+B3
+codexphoenix@DESKTOP-SKTDORL:~$ docker run -d --name s1-sleep alpine sleep 60
+ff11458fe744d8dcf35f540971d55c0f91af2903b7587f0a892fc8e46eaec4c9
+codexphoenix@DESKTOP-SKTDORL:~$ docker ps
+CONTAINER ID   IMAGE     COMMAND      CREATED          STATUS         PORTS     NAMES
+ff11458fe744   alpine    "sleep 60"   13 seconds ago   Up 9 seconds             s1-sleep
+codexphoenix@DESKTOP-SKTDORL:~$ docker ps -a
+CONTAINER ID   IMAGE                             COMMAND                  CREATED              STATUS                      PORTS                  NAMES
+ff11458fe744   alpine                            "sleep 60"               About a minute ago   Exited (0) 17 seconds ago                          s1-sleep
+d4ec3d4ce28c   alpine                            "ls /tmp"                3 minutes ago        Exited (0) 3 minutes ago                           s1-c
+fb44132274c7   alpine                            "ls /tmp/note.txt"       4 minutes ago        Exited (1) 3 minutes ago                           s1-b
+c6fe2b06b171   alpine                            "touch /tmp/note.txt"    5 minutes ago        Exited (0) 5 minutes ago                           s1-a
+b721e0d96a44   alpine                            "echo hello"             9 minutes ago        Exited (0) 9 minutes ago                           test-s1
+dc82016583bb   ubuntu                            "ls /tmp"                2 weeks ago          Exited (0) 2 weeks ago                             cont-b
+055e30de03e8   ubuntu                            "touch /tmp/x"           2 weeks ago          Exited (0) 2 weeks ago                             cont-a
+6013376ebfbb   ubuntu                            "echo Bonjour"           2 weeks ago          Exited (0) 5 hours ago                             test1
+fe2bf36c6dff   hello-world                       "/hello"                 3 weeks ago          Exited (0) 3 weeks ago                             infallible_euclid
+e1134728a305   hello-world                       "/hello"                 3 weeks ago          Exited (0) 3 weeks ago                             determined_galileo
+86b8cc66dbaf   ubuntu                            "bash"                   3 weeks ago          Exited (0) 3 weeks ago                             stupefied_sanderson
+0429674f466f   ubuntu:22.04                      "bash"                   3 weeks ago          Exited (0) 3 weeks ago                             busy_poitras
+4b55bbae2d1e   ubuntu                            "bash"                   3 weeks ago          Exited (0) 3 weeks ago                             wonderful_euclid
+166ed720ebe9   ubuntu                            "sleep 120"              3 weeks ago          Exited (0) 3 weeks ago                             vigorous_hypatia
+d7f51caa1858   ubuntu                            "bash"                   3 weeks ago          Exited (0) 3 weeks ago                             vigorous_pasteur
+110fe77e2b56   ubuntu                            "bash"                   3 weeks ago          Exited (0) 3 weeks ago                             busy_newton
+c4bf6eff809e   hello-world                       "/hello"                 3 weeks ago          Exited (0) 3 weeks ago                             elated_nightingale
+e70fe86462ed   hello-world                       "/hello"                 3 weeks ago          Exited (0) 3 weeks ago                             competent_booth
+91d2d87b3acd   ubuntu                            "bash"                   3 weeks ago          Exited (0) 3 weeks ago                             pedantic_grothendieck
+d29de46dbf7b   hello-world                       "/hello"                 3 weeks ago          Exited (0) 3 weeks ago                             affectionate_booth
+0aeceeabe0c4   hello-world                       "/hello"                 3 weeks ago          Exited (0) 3 weeks ago                             interesting_allen
+b1119be5b307   docker/welcome-to-docker:latest   "/docker-entrypoint.…"   4 weeks ago          Exited (255) 4 weeks ago    0.0.0.0:8088->80/tcp   welcome-to-docker
+codexphoenix@DESKTOP-SKTDORL:~$
+
+B4
+codexphoenix@DESKTOP-SKTDORL:~$ docker run --rm alpine echo "temporary"
+temporary
+codexphoenix@DESKTOP-SKTDORL:~$ docker ls -a
+unknown shorthand flag: 'a' in -a
+
+Usage:  docker [OPTIONS] COMMAND [ARG...]
+
+Run 'docker --help' for more information
+codexphoenix@DESKTOP-SKTDORL:~$ docker ps -a
+CONTAINER ID   IMAGE                             COMMAND                  CREATED          STATUS                      PORTS                  NAMES
+ff11458fe744   alpine                            "sleep 60"               3 minutes ago    Exited (0) 2 minutes ago                           s1-sleep
+d4ec3d4ce28c   alpine                            "ls /tmp"                5 minutes ago    Exited (0) 4 minutes ago                           s1-c
+fb44132274c7   alpine                            "ls /tmp/note.txt"       5 minutes ago    Exited (1) 5 minutes ago                           s1-b
+c6fe2b06b171   alpine                            "touch /tmp/note.txt"    7 minutes ago    Exited (0) 7 minutes ago                           s1-a
+b721e0d96a44   alpine                            "echo hello"             11 minutes ago   Exited (0) 11 minutes ago                          test-s1
+dc82016583bb   ubuntu                            "ls /tmp"                2 weeks ago      Exited (0) 2 weeks ago                             cont-b
+055e30de03e8   ubuntu                            "touch /tmp/x"           2 weeks ago      Exited (0) 2 weeks ago                             cont-a
+6013376ebfbb   ubuntu                            "echo Bonjour"           2 weeks ago      Exited (0) 5 hours ago                             test1
+fe2bf36c6dff   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             infallible_euclid
+e1134728a305   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             determined_galileo
+86b8cc66dbaf   ubuntu                            "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             stupefied_sanderson
+0429674f466f   ubuntu:22.04                      "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             busy_poitras
+4b55bbae2d1e   ubuntu                            "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             wonderful_euclid
+166ed720ebe9   ubuntu                            "sleep 120"              3 weeks ago      Exited (0) 3 weeks ago                             vigorous_hypatia
+d7f51caa1858   ubuntu                            "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             vigorous_pasteur
+110fe77e2b56   ubuntu                            "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             busy_newton
+c4bf6eff809e   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             elated_nightingale
+e70fe86462ed   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             competent_booth
+91d2d87b3acd   ubuntu                            "bash"                   3 weeks ago      Exited (0) 3 weeks ago                             pedantic_grothendieck
+d29de46dbf7b   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             affectionate_booth
+0aeceeabe0c4   hello-world                       "/hello"                 3 weeks ago      Exited (0) 3 weeks ago                             interesting_allen
+b1119be5b307   docker/welcome-to-docker:latest   "/docker-entrypoint.…"   4 weeks ago      Exited (255) 4 weeks ago    0.0.0.0:8088->80/tcp   welcome-to-docker
+codexphoenix@DESKTOP-SKTDORL:~$
+
+
+
+
